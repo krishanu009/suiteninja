@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SuiteNinja
 
-## Getting Started
+NetSuite system design blog and courses — Next.js, markdown content in `content/posts`.
 
-First, run the development server:
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Optional: copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL=http://localhost:3000`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy on Vercel (recommended)
 
-## Learn More
+Code lives on GitHub; Vercel builds and hosts the site.
 
-To learn more about Next.js, take a look at the following resources:
+### 1. Push to GitHub
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Repository: [github.com/krishanu009/suiteninja](https://github.com/krishanu009/suiteninja)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+git push origin main
+```
 
-## Deploy on Vercel
+### 2. Import in Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Sign in at [vercel.com](https://vercel.com) with GitHub (**krishanu009**).
+2. **Add New… → Project** → import **krishanu009/suiteninja**.
+3. Framework preset: **Next.js** (auto-detected).
+4. Build command: `npm run build` · Output: default · Install: `npm install`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 3. Environment variables
+
+In **Project → Settings → Environment Variables**, add:
+
+| Name | Value | Environments |
+|------|--------|--------------|
+| `NEXT_PUBLIC_SITE_URL` | `https://<your-project>.vercel.app` (update when you add a custom domain) | Production, Preview |
+
+Do **not** set `ADMIN_ENABLED=true` on Vercel. Publish posts by committing markdown under `content/posts`.
+
+### 4. Deploy
+
+Click **Deploy**. Later pushes to `main` redeploy automatically.
+
+### 5. Custom domain (optional)
+
+**Project → Settings → Domains** → add your domain → set DNS at your registrar as Vercel instructs → set `NEXT_PUBLIC_SITE_URL` to `https://yourdomain.com` and redeploy.
+
+## Content
+
+- Blog: `kind: post` in frontmatter  
+- Stories: `kind: story`  
+- Course lessons: `kind: course`
+
+Site metadata and author copy: `lib/site.ts`.
