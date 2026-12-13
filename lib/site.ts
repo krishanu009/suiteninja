@@ -21,12 +21,22 @@ export type SocialLink = {
   kind: "linkedin" | "github";
 };
 
+/** Canonical origin for sitemap, OG, and JSON-LD. Set NEXT_PUBLIC_SITE_URL on Vercel. */
+function resolveSiteUrl() {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "");
+  if (explicit) return explicit;
+  const vercelHost =
+    process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim() || process.env.VERCEL_URL?.trim();
+  if (vercelHost) return `https://${vercelHost.replace(/^https?:\/\//, "")}`;
+  return "http://localhost:3000";
+}
+
 export const site = {
   name: "SuiteNinja",
   title: "SuiteNinja — NetSuite system design",
   description:
     "System design notes for NetSuite: integrations, SuiteScript, record flows, ERP boundaries, and the patterns that hold up in production.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: resolveSiteUrl(),
   author: author.name,
   authorPage: author.page,
   greeting: "SuiteNinja",
